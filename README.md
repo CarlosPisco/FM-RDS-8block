@@ -63,20 +63,6 @@ sudo ldconfig
 
 El TX transmite cada archivo hasta recibir el ACK del RX; al terminar el último archivo ambos gestores se cierran.
 
-## Comunicación TX/RX (UDP)
-
-| Puerto | Sentido | Mensaje |
-|---|---|---|
-| 47000 | RX Manager → TX Manager | ACK de archivo completo |
-| 47001 | TX Manager / Parser → RX Manager | `tx_start`, `tx_complete`, `rx_ack_sent` |
-| 47002 | Encoder → TX Manager | `tx_in_progress` |
-| 47003 | TX Manager → RX Manager | `tx_in_progress` del primer archivo |
-
-## Resultados generados
-
-- `<nombre>_<tamaño>bytes.<ext>`: archivo reconstruido.
-- `tiempos_recepcion_<tamaño>bytes.txt`: tiempos de las 10 transmisiones y estadísticas de bloques.
-- `bloques_logs.txt`, `rx_manager.log`, `rx_restart_history.log`: registros de bloques, eventos y reinicios del receptor.
 
 ## Licencia y créditos
 
